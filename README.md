@@ -2,11 +2,6 @@
 
 A native macOS menu bar app that plays the voice you choose when you tap your Mac.
 
-**Status of version 1.2.0:** version 1.0.0 was built and run on the owner's MacBook Air. Later versions add
-motion sensor detection and the new name and **have not yet been compiled or run on a Mac.** A separate script confirmed that
-the same MacBook Air's sensor can be read and registers gentle taps. See
-[docs/IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md).
-
 Formerly named SlapVoice; see [Coming from SlapVoice](docs/INSTALLATION.md#coming-from-slapvoice).
 
 ## Download and install (no Xcode)
@@ -79,8 +74,6 @@ No network code. Sensor readings and microphone audio are analysed in memory and
 | [docs/PERMISSIONS.md](docs/PERMISSIONS.md) | Microphone and login item setup |
 | [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md) | Sensor investigation and limits |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common problems |
-| [docs/MANUAL_TEST_CHECKLIST.md](docs/MANUAL_TEST_CHECKLIST.md) | What to verify on your Mac |
-| [docs/IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md) | Completed, tested and untested |
 
 ## Layout
 
