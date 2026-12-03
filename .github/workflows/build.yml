@@ -1,0 +1,37 @@
+# Builds Slap My Mac on a GitHub Mac. No Xcode needed on your own computer.
+#  - every push: builds the DMG and attaches it to the run (Actions tab -> Artifacts)
+#  - pushing a tag such as v1.2.0: also publishes it on the Releases page
+name: Build Slap My Mac
+on:
+  push:
+    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dmg:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./build.sh --skip-tests --dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SlapMyMac-dmg
+          path: dist/*.dmg
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-logs
+          path: build/*.log
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.dmg --generate-notes
+  tests:
+    runs-on: macos-15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./build.sh
