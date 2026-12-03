@@ -6,7 +6,7 @@
    ```bash
    git init -b main
    git add .
-   git commit -m "Slap My Mac 1.2.0"
+   git commit -m "Slap My Mac 1.2.1"
    git remote add origin https://github.com/<you>/SlapMyMac.git
    git push -u origin main
    ```
@@ -14,10 +14,10 @@
 
 ## Release for others to download
 ```bash
-git tag v1.2.0
-git push origin v1.2.0
+git tag v1.2.1
+git push origin v1.2.1
 ```
-After a few minutes the **Releases** page has `SlapMyMac-1.2.0.dmg`. Link people there.
+After a few minutes the **Releases** page has `SlapMyMac-1.2.1.dmg`. Link people there.
 
 ## What people will see
 The DMG is signed only with a local (ad-hoc) signature, not notarised, so macOS warns on first launch.

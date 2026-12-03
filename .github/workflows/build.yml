@@ -1,6 +1,6 @@
 # Builds Slap My Mac on a GitHub Mac. No Xcode needed on your own computer.
 #  - every push: builds the DMG and attaches it to the run (Actions tab -> Artifacts)
-#  - pushing a tag such as v1.2.0: also publishes it on the Releases page
+#  - pushing a tag such as v1.2.1: also publishes it on the Releases page
 name: Build Slap My Mac
 on:
   push:

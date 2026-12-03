@@ -135,14 +135,14 @@ def main():
         "ENABLE_HARDENED_RUNTIME": "YES", "GENERATE_INFOPLIST_FILE": "NO",
         "INFOPLIST_FILE": "Resources/Info.plist",
         "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/../Frameworks"],
-        "MARKETING_VERSION": "1.2.0", "PRODUCT_BUNDLE_IDENTIFIER": "com.slapmymac.SlapMyMac",
+        "MARKETING_VERSION": "1.2.1", "PRODUCT_BUNDLE_IDENTIFIER": "com.slapmymac.SlapMyMac",
         "PRODUCT_NAME": "Slap My Mac", "PRODUCT_MODULE_NAME": "SlapMyMac",
     }
     test_settings = {
         **signing, "CURRENT_PROJECT_VERSION": "1", "GENERATE_INFOPLIST_FILE": "YES",
         "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/../Frameworks",
                                     "@loader_path/../Frameworks"],
-        "MARKETING_VERSION": "1.2.0", "PRODUCT_BUNDLE_IDENTIFIER": "com.slapmymac.SlapMyMacTests",
+        "MARKETING_VERSION": "1.2.1", "PRODUCT_BUNDLE_IDENTIFIER": "com.slapmymac.SlapMyMacTests",
         "PRODUCT_NAME": "$(TARGET_NAME)",
     }
 

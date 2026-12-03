@@ -915,7 +915,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.slapmymac.SlapMyMac;
 				PRODUCT_NAME = "Slap My Mac";
 				PRODUCT_MODULE_NAME = SlapMyMac;
@@ -940,7 +940,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.slapmymac.SlapMyMac;
 				PRODUCT_NAME = "Slap My Mac";
 				PRODUCT_MODULE_NAME = SlapMyMac;
@@ -995,7 +995,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.slapmymac.SlapMyMacTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -1014,7 +1014,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.slapmymac.SlapMyMacTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};

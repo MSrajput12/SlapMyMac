@@ -64,7 +64,7 @@ This builds a universal Release app, installs it to Applications and writes `dis
 Pressing Run in Xcode starts a debug copy that stops when Xcode quits, so use the command above for daily use.
 Details: [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md).
 
-Pushing a tag such as `v1.2.0` makes GitHub build the DMG and publish it on Releases
+Pushing a tag such as `v1.2.1` makes GitHub build the DMG and publish it on Releases
 ([docs/PUBLISHING.md](docs/PUBLISHING.md)).
 
 ## Documentation
