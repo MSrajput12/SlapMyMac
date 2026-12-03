@@ -56,7 +56,6 @@ This covers the core only. The four AVFoundation tests run through Xcode or `./b
 
 - After adding or removing source files: `python3 scripts/generate_xcodeproj.py`
   (and update `Package.swift` if the file is platform-specific).
-- To regenerate icons from the logo: `python3 scripts/make_assets.py` (needs Pillow).
 
 ## Optional: build on GitHub
 

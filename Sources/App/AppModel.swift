@@ -97,8 +97,6 @@ final class AppModel: ObservableObject {
     let loginItem = LoginItemManager()
     let levelMeter = LevelMeter()
     private let windowController = MainWindowController()
-    private let migratedSettings: Bool
-    private let legacyLibrary: URL
 
     @Published var section: AppSection = .dashboard
     @Published var alert: UserAlert?
@@ -118,12 +116,6 @@ final class AppModel: ObservableObject {
             .appendingPathComponent("Slap My Mac", isDirectory: true)
         let clock: () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }
 
-        migratedSettings = LegacyMigration.migrateSettings(
-            from: UserDefaults.standard.persistentDomain(forName: LegacyMigration.bundleIdentifier),
-            into: UserDefaults.standard)
-        legacyLibrary = support.deletingLastPathComponent()
-            .appendingPathComponent(LegacyMigration.appName, isDirectory: true)
-            .appendingPathComponent("Library", isDirectory: true)
         settingsManager = SettingsManager(storage: UserDefaults.standard)
         diagnostics = DiagnosticsManager(fileURL: support.appendingPathComponent("diagnostics.json"))
         library = AudioLibraryManager(rootDirectory: support.appendingPathComponent("Library", isDirectory: true))
@@ -188,11 +180,7 @@ final class AppModel: ObservableObject {
         if settingsManager.recoveredFromCorruption {
             diagnostics.log("Saved settings were unreadable; defaults restored", level: .warning, category: "settings")
         }
-        if migratedSettings {
-            diagnostics.log("Settings copied from \(LegacyMigration.appName)", category: "settings")
-        }
         loadLibrary()
-        warnIfOldAppIsRunning()
         applyAppearance()
         loginState = loginItem.state
         sleepWake.start()
@@ -223,10 +211,6 @@ final class AppModel: ObservableObject {
 
     func loadLibrary() {
         do {
-            // Must happen before loading, which creates the new folder.
-            if try LegacyMigration.migrateFolder(from: legacyLibrary, to: library.rootDirectory) {
-                diagnostics.log("Library copied from \(LegacyMigration.appName)", category: "library")
-            }
             try library.load(inspector: AVAudioInspector())
             libraryError = nil
             for warning in library.loadWarnings {
@@ -237,17 +221,6 @@ final class AppModel: ObservableObject {
             libraryError = "The audio library could not be opened. \(error.localizedDescription)"
             diagnostics.record(error, doing: "Loading the library", category: "library")
         }
-    }
-
-    /// Both apps listening at once would play two sounds for one tap.
-    private func warnIfOldAppIsRunning() {
-        let running = NSRunningApplication.runningApplications(
-            withBundleIdentifier: LegacyMigration.bundleIdentifier)
-        guard !running.isEmpty else { return }
-        alert = UserAlert(
-            title: "\(LegacyMigration.appName) Is Still Running",
-            message: "Quit the old app from its menu bar icon, or one tap may play two sounds.")
-        openWindow(nil)
     }
 
     private func handle(_ event: SleepWakeManager.Event) {

@@ -11,16 +11,6 @@ Install into Applications before enabling Launch at Login.
 The main window opens once. Later launches are silent: click the menu bar icon, or open the app again
 from Finder or Spotlight. (Settings → "Open the main window at launch" changes this.)
 
-## Coming from SlapVoice
-
-The app was renamed. macOS treats it as a new app.
-
-1. In SlapVoice, turn off Launch at Login, then quit it.
-2. Open Slap My Mac. On first launch it copies your SlapVoice library and settings.
-3. Turn Launch at Login on again if you want it. The microphone method asks for permission again.
-4. After checking your voices are there, you may delete the old app and
-   `~/Library/Application Support/SlapVoice` (nothing there is removed automatically).
-
 ## Update
 
 Quit the running Slap My Mac from its menu bar icon first (a second copy closes itself), then run `./build.sh --install` again. Library and settings are kept. With local signing,

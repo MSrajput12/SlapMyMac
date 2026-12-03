@@ -34,7 +34,6 @@ let package = Package(
                 "Audio/TriggerCoordinator.swift",
                 "Audio/Waveform.swift",
                 "Services/DiagnosticsManager.swift",
-                "Services/LegacyMigration.swift",
                 "Services/MonitoringService.swift",
                 "Services/SettingsManager.swift",
                 "Utilities/TaskScheduler.swift",

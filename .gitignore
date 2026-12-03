@@ -1,7 +1,0 @@
-build/
-dist/
-.build/
-.DS_Store
-xcuserdata/
-*.xcuserstate
-__pycache__/

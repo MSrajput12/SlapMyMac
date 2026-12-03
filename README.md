@@ -1,85 +1,88 @@
 # Slap My Mac
 
-A native macOS menu bar app that plays the voice you choose when you tap your Mac.
+Tap your MacBook and hear a voice of your choice. Slap My Mac is a small macOS menu bar app that feels the
+tap with the Mac's built-in motion sensor (or, if you prefer, listens through the microphone) and plays one
+sound from your own audio library.
 
-Formerly named SlapVoice; see [Coming from SlapVoice](docs/INSTALLATION.md#coming-from-slapvoice).
+## Download
 
-## Download and install (no Xcode)
+Get the latest **`.dmg`** from the [Releases](../../releases) page, open it and drag **Slap My Mac** into
+**Applications**.
 
-1. Open the DMG (from the repository's **Releases** page) and drag **Slap My Mac** into **Applications**.
-2. The app is not notarised by Apple, so macOS blocks the first launch. Either right-click the app →
-   **Open** → **Open**, or run: `xattr -dr com.apple.quarantine "/Applications/Slap My Mac.app"`
-3. Open it from Applications. It lives in the menu bar and keeps running without Xcode.
+The app is not notarised by Apple, so macOS blocks the first launch. Do one of these once:
 
-## Make the DMG yourself
+- Right-click the app → **Open** → **Open**, or
+- run `xattr -dr com.apple.quarantine "/Applications/Slap My Mac.app"` in Terminal.
 
-On a Mac with Xcode: `./build.sh --skip-tests --dmg` creates `dist/SlapMyMac-<version>.dmg`.
-Without Xcode: push this folder to GitHub, then push a tag (`git tag v1.2.0 && git push origin v1.2.0`).
-GitHub builds the DMG and publishes it on Releases. See [docs/PUBLISHING.md](docs/PUBLISHING.md).
+Requires macOS 14 or later. It lives in the menu bar and keeps running after you close its window.
 
-## Quick start
+## Set up
 
-Needs macOS 14 or later and Xcode 16 or later.
-
-```bash
-cd SlapMyMac
-./build.sh --install
-```
-
-Or open `SlapMyMac.xcodeproj`, choose the **SlapMyMac** scheme and **My Mac**, and press **Run** (⌘R).
-
-Then, in the app:
-
-1. Keep **Motion sensor** selected and click **Enable Tap Detection**. (The microphone is the alternative.)
-2. **Audio Library** → import audio → click the circle beside one voice.
-3. **Detection** → **Start Calibration** → tap the palm rest five times → **Apply**.
-4. Close the window. Slap My Mac keeps running in the menu bar.
+1. Open **Detection**, keep **Motion sensor** selected and click **Enable Tap Detection**.
+2. Open **Audio Library**, import audio files or a folder, and click the circle beside the one voice to use.
+3. In **Detection**, run **Start Calibration**, tap the palm rest five times, then **Apply**.
+4. Close the window. Tap the Mac to hear your voice.
 
 Tap gently on the body of the Mac. Never hit the screen.
 
-## How detection works
-
-Two methods; you choose one, and only that one runs.
-
-| Method | How | Trade-off |
-|---|---|---|
-| Motion sensor (default, experimental) | Feels the jolt of a tap with the built-in accelerometer. No microphone. | Uses an **undocumented** Apple interface that a macOS update could break. Apple silicon MacBooks that have the sensor only. |
-| Microphone | Listens for the thud of a tap using public APIs. | Other sharp noises can trigger it. Needs microphone permission. |
-
-Either way, other bumps can trigger it and very soft taps can be missed.
-Details: [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md).
-
 ## Features
 
-- Menu bar control: on/off, start, stop, pause, resume, play voice, open window, quit
-- Unlimited library: multiple files, folders, drag and drop, search, filter, sort, rename, delete, waveform
-- One active voice, chosen by you, with confirmation when switching
-- Sensitivity, cooldown, listening test, calibration, simulated test trigger (threshold and three modes for the microphone)
-- Sleep/wake, display sleep, user switching and audio device change recovery
-- Launch at Login (`SMAppService`), light and dark appearance
-- Diagnostics screen and privacy-safe log export
+- Menu bar control: monitoring on/off, pause, resume, play voice, open window, quit
+- Unlimited local library: import files or folders, drag and drop, search, filter, rename, delete, waveform preview
+- Exactly one active voice, with confirmation when you switch
+- Adjustable sensitivity and cooldown, calibration, live movement meter, test trigger
+- Sleep/wake, display sleep and user-switch recovery
+- Launch at Login, light and dark appearance
+- Diagnostics screen with a privacy-safe log export
+
+## Detection methods
+
+| Method | How it works | Trade-off |
+|---|---|---|
+| Motion sensor (default, experimental) | Reads the built-in accelerometer and detects the jolt of a tap. No microphone. | Uses an **undocumented** Apple interface that a macOS update could break. Only Apple silicon MacBooks that have the sensor. |
+| Microphone | Listens for the thud of a tap. | Other sharp noises can trigger it. Needs microphone permission. |
+
+Only the method you choose runs. Other bumps can still trigger a tap and very soft taps can be missed.
+More in [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md).
 
 ## Privacy
 
-No network code. Sensor readings and microphone audio are analysed in memory and discarded. Imported files are copied to
-`~/Library/Application Support/Slap My Mac`.
+No network code. Sensor readings and microphone audio are analysed in memory and discarded. Imported audio is
+copied to `~/Library/Application Support/Slap My Mac` and never leaves your Mac.
 
-## Documents
+## Build from source
+
+Needs macOS 14+ and Xcode 16+.
+
+```bash
+git clone https://github.com/MSrajput12/SlapMyMac.git
+cd SlapMyMac
+./build.sh --skip-tests --dmg --install
+```
+
+This builds a universal Release app, installs it to Applications and writes `dist/SlapMyMac-<version>.dmg`.
+Pressing Run in Xcode starts a debug copy that stops when Xcode quits, so use the command above for daily use.
+Details: [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md).
+
+Pushing a tag such as `v1.2.0` makes GitHub build the DMG and publish it on Releases
+([docs/PUBLISHING.md](docs/PUBLISHING.md)).
+
+## Documentation
 
 | Document | Contents |
 |---|---|
 | [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md) | Building, testing, build errors |
-| [docs/PUBLISHING.md](docs/PUBLISHING.md) | GitHub, releases, DMG |
 | [docs/INSTALLATION.md](docs/INSTALLATION.md) | Install, update, uninstall |
 | [docs/PERMISSIONS.md](docs/PERMISSIONS.md) | Microphone and login item setup |
-| [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md) | Sensor investigation and limits |
+| [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md) | Sensor details and limits |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common problems |
+| [docs/PUBLISHING.md](docs/PUBLISHING.md) | GitHub releases and DMG |
 
-## Layout
+## Project layout
 
 ```
 Sources/{App, Views, Models, Services, Audio, Detection, Utilities}
 Resources/{Assets.xcassets, AppIcon, Info.plist, SlapMyMac.entitlements}
 Tests/SlapMyMacTests
-scripts/   project and icon generators
+scripts/   Xcode project generator, DMG builder
 ```
